@@ -1,0 +1,25 @@
+
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build APK
+        run: |
+          mkdir -p build
+          godot --headless --path . --export-debug "Android" build/DragonHeroOffline.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DragonHeroOffline-APK
+          path: build/DragonHeroOffline.apk
